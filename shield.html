@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Acceso Secreto</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      color: #00ff00;
+      font-family: 'Courier New', monospace;
+      overflow: hidden;
+    }canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+#shield-logo {
+  width: 150px;
+  margin-bottom: 20px;
+}
+
+#container {
+  text-align: center;
+  z-index: 1;
+}
+
+input {
+  padding: 10px;
+  font-size: 18px;
+  background: black;
+  border: 2px solid #00ff00;
+  color: #00ff00;
+  outline: none;
+  text-align: center;
+}
+
+button {
+  padding: 10px 20px;
+  margin-left: 10px;
+  background: black;
+  border: 2px solid #00ff00;
+  color: #00ff00;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Logo de SHIELD desde el repositorio GitHub -->
+  <img id="shield-logo" src="https://raw.githubusercontent.com/josuecondes.sh/main/logo.jpg" alt="S.H.I.E.L.D. Logo">  <div id="container">
+    <h1>Acceso restringido</h1>
+    <p>Introduce el código de 8 cifras</p>
+    <input type="password" id="code" maxlength="8" placeholder="********">
+    <button onclick="checkCode()">Acceder</button>
+    <div id="message"></div>
+  </div><canvas id="matrix"></canvas>
+
+  <script>
+    // ---- VALIDACIÓN DEL CÓDIGO ----
+    const correctCode = "36968068"; // 👉 Aquí pones el código correcto
+
+    function checkCode() {
+      const input = document.getElementById("code").value;
+      const message = document.getElementById("message");
+
+      if (input === correctCode) {
+        message.style.color = "#00ff00";
+        message.innerHTML = "Has demostrado ser digno. Tu recompensa espera en la Torre de los Vengadores (mi pelazo).";
+      } else {
+        message.style.color = "red";
+        message.innerHTML = "Acceso denegado. No eres digno.";
+      }
+    }
+
+    // ---- EFECTO MATRIX ----
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ$%&#".split("");
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = [];
+
+    for (let x = 0; x < columns; x++) {
+      drops[x] = 1;
+    }
+
+    function draw() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#0F0";
+      ctx.font = fontSize + "px Courier New";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    setInterval(draw, 35);
+  </script></body>
+</html>
